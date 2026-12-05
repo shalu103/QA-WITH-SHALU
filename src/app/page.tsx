@@ -1,165 +1,153 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Bug, Zap, Award } from "lucide-react";
-import { SiteNav } from "@/components/layout/SiteNav";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { BlogCard } from "@/components/blog/BlogCard";
-import { getAllPublishedBlogs } from "@/lib/blog";
+import { ArrowDown, ArrowRight, BadgeCheck, Code2, Mail, UsersRound } from "lucide-react";
+import { QualityScenarios } from "@/components/layout/QualityScenarios";
+import { contactDetails } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "QA With Shalu — Real QA Lessons from Real Testing Scenarios",
+  title: { absolute: "Scope to Signal | QA Architecture & Business UAT" },
   description:
-    "Helping QA engineers learn through real bugs, practical testing techniques, ISTQB concepts, AI-powered testing insights, and automation journeys.",
+    "Shalu Sharma helps businesses define software acceptance, coordinate UAT with delivery partners, and evaluate release readiness.",
+  openGraph: {
+    siteName: "Scope to Signal",
+    title: "Scope to Signal | QA Architecture & Business UAT",
+    description: "Independent QA and UAT support from Shalu Sharma.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Scope to Signal | QA Architecture & Business UAT",
+    description: "Independent QA and UAT support from Shalu Sharma.",
+  },
 };
 
-const CATEGORIES = [
-  { name: "Manual Testing", color: "bg-teal-50 text-teal-800" },
-  { name: "API Testing", color: "bg-blue-50 text-blue-800" },
-  { name: "Automation Testing", color: "bg-amber-50 text-amber-800" },
-  { name: "Bug Reports", color: "bg-red-50 text-red-800" },
-  { name: "ISTQB", color: "bg-purple-50 text-purple-800" },
-  { name: "Playwright", color: "bg-teal-50 text-teal-800" },
-  { name: "QA Career", color: "bg-blue-50 text-blue-800" },
-  { name: "AI in Testing", color: "bg-amber-50 text-amber-800" },
-  { name: "Performance Testing", color: "bg-red-50 text-red-800" },
-  { name: "Security Testing", color: "bg-purple-50 text-purple-800" },
+const inquiryLink = `mailto:${contactDetails.email}?subject=Software%20project%20inquiry`;
+
+const lifecycle = [
+  "Define acceptance",
+  "Design for failure",
+  "Test across layers",
+  "Automate critical checks",
+  "Verify the release",
 ];
 
-export default async function HomePage() {
-  const blogs = await getAllPublishedBlogs();
-  const featured = blogs[0];
-  const latest = blogs.slice(1, 5);
+const engagement = [
+  {
+    title: "Before development",
+    detail: "Turn business needs into acceptance criteria, clarify responsibilities, and flag scope or workflow gaps with your delivery team.",
+  },
+  {
+    title: "During delivery",
+    detail: "Coordinate demos and UAT with business users, prioritize reproducible issues, and track fixes and decisions with the vendor.",
+  },
+  {
+    title: "Before go-live",
+    detail: "Summarize what was tested, what’s open, and what I’d address before release. Your business makes the sign-off decision.",
+  },
+];
 
+export default function HomePage() {
   return (
-    <>
-      <SiteNav />
+    <div className="bg-[#f7f8f4] font-sans text-[#102426]">
+      <header className="border-b border-white/15 bg-[#102426] text-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5 lg:px-12">
+          <Link href="/" className="text-xl font-semibold tracking-tight">Scope <span className="text-teal-300">to</span> Signal</Link>
+          <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-200">
+            <a href="#quality" className="hover:text-white">QA approach</a>
+            <a href="#uat" className="hover:text-white">UAT services</a>
+            <a href="#founder" className="hover:text-white">Founder</a>
+            <Link href="/blog" className="hover:text-white">Insights</Link>
+          </nav>
+        </div>
+      </header>
+
       <main>
-        {/* Hero */}
-        <section className="bg-white border-b border-gray-100 py-16 px-4 sm:px-6 text-center">
-          <div className="max-w-2xl mx-auto">
-            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-teal-600 bg-teal-50 px-3 py-1.5 rounded-full mb-5">
-              ✦ ISTQB CTFL Certified QA Engineer
-            </span>
-            <h1 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight text-gray-900 text-balance">
-              Real QA Lessons from{" "}
-              <em className="not-italic text-teal-600">Real</em> Testing
-              Scenarios
-            </h1>
-            <p className="mt-5 text-lg text-gray-500 leading-relaxed text-balance">
-              Helping QA engineers learn through real bugs, practical testing
-              techniques, ISTQB concepts, AI-powered testing insights, and
-              automation journeys.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                href="/blog"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-teal-600 text-white font-medium rounded-xl hover:bg-teal-800 transition-colors"
-              >
-                Read Blogs <ArrowRight size={16} />
-              </Link>
-              <Link
-                href="/resources"
-                className="inline-flex items-center gap-2 px-6 py-3 border border-gray-200 text-gray-700 font-medium rounded-xl hover:border-gray-300 hover:bg-gray-50 transition-colors"
-              >
-                Start Learning QA
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* Stats */}
-        <section className="bg-white border-b border-gray-100 py-8 px-4 sm:px-6">
-          <div className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-            {[
-              { icon: BookOpen, label: "Articles Published", value: blogs.length.toString() },
-              { icon: Award, label: "ISTQB Certified", value: "CTFL" },
-              { icon: Bug, label: "Bug Case Studies", value: "Real" },
-              { icon: Zap, label: "Topics Covered", value: "15+" },
-            ].map(({ icon: Icon, label, value }) => (
-              <div key={label}>
-                <div className="flex justify-center mb-2 text-teal-600">
-                  <Icon size={20} />
-                </div>
-                <div className="font-serif text-xl font-semibold">{value}</div>
-                <div className="text-xs text-gray-400 mt-0.5">{label}</div>
+        <section id="quality" aria-labelledby="quality-title">
+          <div className="bg-[#102426] text-white">
+            <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-[1.3fr_1fr] md:items-center md:py-24 lg:gap-20 lg:px-12">
+              <div>
+                <p className="mb-5 text-sm font-medium text-teal-300">QA Architecture &amp; Business UAT · Shalu Sharma</p>
+                <h1 id="quality-title" className="font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">Quality starts before the first line of code.</h1>
+                <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-300">I help teams define what good looks like, design for the ways software can fail, and build the checks they’ll rely on in production.</p>
+                <a href="#uat" className="mt-8 inline-flex items-center gap-3 rounded-full bg-teal-200 px-5 py-3 font-semibold text-[#102426] hover:bg-teal-100">
+                  Explore UAT services <ArrowDown size={17} aria-hidden="true" />
+                </a>
               </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Categories */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">
-            Browse by topic
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((cat) => (
-              <Link
-                key={cat.name}
-                href={`/categories?c=${encodeURIComponent(cat.name)}`}
-                className={`text-xs font-medium px-3.5 py-2 rounded-full ${cat.color} hover:opacity-80 transition-opacity`}
-              >
-                {cat.name}
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* Featured + Latest */}
-        {featured && (
-          <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">
-              Featured article
-            </p>
-            <BlogCard blog={featured} featured />
-          </section>
-        )}
-
-        {latest.length > 0 && (
-          <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-xs font-semibold uppercase tracking-widest text-gray-400">
-                Latest posts
-              </p>
-              <Link
-                href="/blog"
-                className="text-xs text-teal-600 font-medium hover:underline flex items-center gap-1"
-              >
-                All articles <ArrowRight size={12} />
-              </Link>
+              <ol aria-label="QA lifecycle" className="rounded-2xl border border-white/20 bg-white/5 p-6 sm:p-8">
+                {lifecycle.map((stage) => (
+                  <li key={stage} className="relative flex items-center gap-4 py-3 before:h-2 before:w-2 before:shrink-0 before:rounded-full before:bg-teal-300 after:absolute after:left-[3px] after:top-[calc(50%+7px)] after:h-[calc(100%-14px)] after:w-px after:bg-white/25 last:after:hidden">
+                    <span className="text-base font-medium text-slate-100">{stage}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {latest.map((blog) => (
-                <BlogCard key={blog.id} blog={blog} />
+          </div>
+          <div className="agency-reveal mx-auto max-w-7xl px-6 py-14 lg:px-12">
+            <h2 className="font-serif text-3xl tracking-tight sm:text-4xl">What breaks in real software</h2>
+            <QualityScenarios />
+          </div>
+        </section>
+
+        <section id="uat" aria-labelledby="uat-title" className="agency-reveal border-t border-teal-900/10 bg-[#e3efeb]">
+          <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-2 lg:px-12">
+            <div>
+              <h2 id="uat-title" className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Your QA and UAT representative with your software vendor.</h2>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-700">You know how your business should work. I help make sure the website, portal, or mobile app your vendor delivers supports it.</p>
+              <div className="mt-7 flex flex-wrap items-center gap-5">
+                <a href={inquiryLink} className="inline-flex items-center gap-2 rounded-full bg-[#102426] px-5 py-3 font-semibold text-white hover:bg-teal-900">
+                  <Mail size={18} aria-hidden="true" /> Discuss your software project
+                </a>
+                <a href="#uat-engagement" className="inline-flex items-center gap-2 font-semibold text-teal-900 underline underline-offset-4">
+                  What’s included <ArrowRight size={16} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+            <ol id="uat-engagement" aria-label="What a UAT engagement includes" className="divide-y divide-teal-900/15 rounded-2xl border border-teal-900/10 bg-white/75 px-6">
+              {engagement.map(({ title, detail }) => (
+                <li key={title} className="py-6">
+                  <h3 className="text-lg font-semibold">{title}</h3>
+                  <p className="mt-2 leading-relaxed text-slate-700">{detail}</p>
+                </li>
               ))}
-            </div>
-          </section>
-        )}
+            </ol>
+          </div>
+        </section>
 
-        {/* Newsletter CTA */}
-        <section className="bg-teal-600 py-14 px-4 sm:px-6">
-          <div className="max-w-xl mx-auto text-center">
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white">
-              Get QA insights in your inbox
-            </h2>
-            <p className="mt-3 text-teal-100 text-sm leading-relaxed">
-              New articles on testing, bugs, automation, and QA career growth —
-              delivered weekly.
-            </p>
-            <form className="mt-6 flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="your@email.com"
-                className="flex-1 px-4 py-2.5 rounded-lg text-sm border border-teal-400 bg-teal-700 text-white placeholder:text-teal-300 focus:outline-none focus:border-white"
-              />
-              <button className="px-5 py-2.5 bg-white text-teal-700 font-semibold text-sm rounded-lg hover:bg-teal-50 transition-colors">
-                Subscribe
-              </button>
-            </form>
+        <section id="founder" aria-labelledby="founder-title" className="agency-reveal border-t border-teal-900/10">
+          <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[1fr_1.15fr] lg:gap-20 lg:px-12 lg:py-24">
+            <div>
+              <h2 id="founder-title" className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Meet Shalu Sharma</h2>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-700">
+                I’m an ISTQB-certified Senior Quality Analyst. I’ve led teams, planned testing across releases, and worked with business stakeholders and developers to resolve issues before launch.
+              </p>
+              <a href={inquiryLink} className="mt-7 inline-flex items-center gap-2 font-semibold text-teal-900 underline underline-offset-4">
+                Discuss your software project <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+            <ul className="divide-y divide-teal-100 rounded-2xl border border-teal-900/10 bg-white px-6 sm:px-8">
+              {[
+                { icon: UsersRound, title: "QA leadership", detail: "Led a team of six to seven testers, planned release testing, and communicated risks to stakeholders." },
+                { icon: BadgeCheck, title: "Hands-on testing", detail: "Tested web and mobile workflows, validated APIs with Postman, and tracked defects through verification." },
+                { icon: Code2, title: "Engineering perspective", detail: "Earlier Python and Django development experience helps me work through technical findings with delivery teams." },
+              ].map(({ icon: Icon, title, detail }) => (
+                <li key={title} className="flex gap-4 py-6">
+                  <Icon className="mt-1 shrink-0 text-teal-700" size={22} aria-hidden="true" />
+                  <div>
+                    <h3 className="font-semibold">{title}</h3>
+                    <p className="mt-1 leading-relaxed text-slate-600">{detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>
-      <SiteFooter />
-    </>
+
+      <footer className="bg-[#102426] text-slate-200">
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-6 py-6 text-sm lg:px-12">
+          <span>Scope to Signal · Shalu Sharma</span>
+          <a className="underline underline-offset-4" href={inquiryLink}>Email Shalu</a>
+        </div>
+      </footer>
+    </div>
   );
 }
